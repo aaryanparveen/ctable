@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Periodic Table | JEE Advanced Analysis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced <span>Periodic Table</span></h1>
+            <div class="subtitle">Comprehensive Analysis Tool for JEE Advanced</div>
+            <div class="page-nav">
+                <a href="table.html" class="nav-link active">Periodic Table</a>
+                <a href="compounds.html" class="nav-link">Group Trends &amp; Compounds</a>
+                <a href="colors.html" class="nav-link">Transition Colors</a>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="control-group control-group--period">
+                <label>Period Filter</label>
+                <div class="period-selector" id="periodSelector">
+                    <button class="period-btn period-btn-all active" data-period="all">ALL</button>
+                    <button class="period-btn" data-period="1">1</button>
+                    <button class="period-btn" data-period="2">2</button>
+                    <button class="period-btn" data-period="3">3</button>
+                    <button class="period-btn" data-period="4">4</button>
+                    <button class="period-btn" data-period="5">5</button>
+                    <button class="period-btn" data-period="6">6</button>
+                    <button class="period-btn" data-period="7">7</button>
+                    <button class="period-btn period-btn-wide" data-period="3d">3d</button>
+                    <button class="period-btn period-btn-wide" data-period="4d">4d</button>
+                    <button class="period-btn period-btn-wide" data-period="5d">5d</button>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Comparison</label>
+                <button id="compareMode" class="nav-btn">Compare Oxidation States</button>
+            </div>
+            <div class="control-group">
+                <label>Filter By Category</label>
+                <div class="chip-row">
+                    <button class="nav-btn filter-btn active" data-category="all">All</button>
+                    <button class="nav-btn filter-btn" data-category="metals">Metals</button>
+                    <button class="nav-btn filter-btn" data-category="nonmetals">Non-Metals</button>
+                    <button class="nav-btn filter-btn" data-category="metalloids">Metalloids</button>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Special</label>
+                <div class="chip-row">
+                    <button class="nav-btn" id="diagonalBtn">Diagonal Relations <span class="kbd-hint">D</span></button>
+                    <button class="nav-btn" id="anomalousBtn">Anomalous Elements <span class="kbd-hint">A</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-stats" id="quickStats">
+            <div class="quick-stat">
+                <span class="quick-stat-value">118</span>
+                <span class="quick-stat-label">Elements</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-value">7</span>
+                <span class="quick-stat-label">Periods</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-value">18</span>
+                <span class="quick-stat-label">Groups</span>
+            </div>
+            <div class="quick-stat">
+                <span class="quick-stat-value">4</span>
+                <span class="quick-stat-label">Blocks (s,p,d,f)</span>
+            </div>
+            <div class="quick-stat quick-shortcuts">
+                <span class="quick-stat-label quick-shortcuts-label">
+                    <span class="kbd-hint">1-7</span> Period
+                    <span class="kbd-hint">Esc</span> Reset
+                </span>
+            </div>
+        </div>
+
+        <div id="oxidationPanel" class="oxidation-panel">
+            <div class="oxidation-header">
+                <h3>Select Oxidation States to Filter</h3>
+                <button class="close-panel-btn" id="closeOxPanel">&times;</button>
+            </div>
+            <div class="oxidation-chips" id="oxidationChips"></div>
+            <div class="oxidation-compare-grid" id="oxidationGrid"></div>
+        </div>
+
+        <div class="periodic-table" id="periodicTable"></div>
+
+        <div class="group-selector" id="groupSelector"></div>
+
+        <div class="quick-overview" id="quickOverview">
+            <div class="overview-header">
+                <div class="overview-label" id="overviewLabel">GROUP 1: ALKALI METALS</div>
+                <div class="trend-summary" id="trendSummary">↓ Reactivity increases, Ionization energy decreases</div>
+            </div>
+            <div class="element-chain" id="elementChain"></div>
+        </div>
+
+        <div class="group-analysis-panel" id="groupAnalysisPanel">
+            <div class="group-analysis-header">
+                <h2 id="groupTitle">GROUP 1 ANALYSIS</h2>
+                <div class="group-analysis-subtitle" id="groupSubtitle">6 Elements</div>
+            </div>
+            <div class="group-elements-grid" id="groupElementsGrid"></div>
+            <h3 class="trends-title">Group Trends Data</h3>
+            <div class="trends-comparison" id="trendsComparison"></div>
+            <div class="chart-container" style="margin-top:40px;">
+                <div class="chart-header">
+                    <div class="chart-title">Visual Trend Analysis</div>
+                </div>
+                <canvas id="groupTrendChart"></canvas>
+            </div>
+        </div>
+
+        <div class="detail-panel" id="detailPanel">
+            <button class="close-panel-btn" id="closeDetailPanel">&times;</button>
+            <div class="detail-header">
+                <div class="detail-symbol-wrap">
+                    <div class="detail-symbol" id="detailSymbol">Fe</div>
+                </div>
+                <div class="detail-info">
+                    <h2 id="detailName">Iron</h2>
+                    <div class="detail-category" id="detailCategory">TRANSITION METAL</div>
+                    <div class="detail-config" id="detailConfig"></div>
+                </div>
+                <div id="detailPreview" class="detail-preview-host"></div>
+            </div>
+            <div class="detail-nucleus-info" id="detailNucleusInfo"></div>
+            <div class="tab-content active" id="properties">
+                <div class="property-grid" id="propertyGrid"></div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <div class="chart-title">Global Periodic Trends</div>
+                <div class="chart-controls">
+                    <select id="trendType">
+                        <option value="atomicRadius">Atomic Radius</option>
+                        <option value="ionizationEnergy">Ionization Energy</option>
+                        <option value="electronegativity">Electronegativity</option>
+                        <option value="electronAffinity">Electron Affinity</option>
+                        <option value="meltingPoint">Melting Point</option>
+                        <option value="boilingPoint">Boiling Point</option>
+                    </select>
+                    <select id="trendView">
+                        <option value="period">By Period</option>
+                        <option value="group">By Group</option>
+                    </select>
+                </div>
+            </div>
+            <canvas id="trendChart"></canvas>
+        </div>
+
+        <div class="footer-note">
+            Data sourced for JEE Advanced Preparation &bull; &copy; 2026
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

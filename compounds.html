@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Compounds &amp; Hydrides | JEE Advanced Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .compound-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .compound-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        .formula sub {
+            font-size: 0.7em;
+        }
+
+        .type-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-ionic {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .type-covalent {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+
+        .type-metallic {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        .type-basic {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .type-acidic {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .type-amphoteric {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        .compound-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .properties {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .property-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .property-label {
+            color: var(--accent-red);
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-red);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-red);
+            color: #fff;
+            border-color: var(--accent-red);
+        }
+
+        .section-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        
+        .trend-selector-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .trend-select {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .trend-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .trend-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--accent-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trend-explanation {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            border-left: 2px solid var(--accent-red);
+            padding-left: 10px;
+        }
+
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-table th {
+            background: var(--input-bg);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            color: var(--accent-red);
+        }
+
+        .summary-table .formula-cell {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced <span>Compounds &amp; Hydrides</span></h1>
+            <div class="subtitle">Comprehensive Analysis Tool for JEE Advanced</div>
+            <div class="page-nav">
+                <a href="table.html" class="nav-link">Periodic Table</a>
+                <a href="compounds.html" class="nav-link active">Group Trends &amp; Compounds</a>
+                <a href="colors.html" class="nav-link">Transition Colors</a>
+            </div>
+        </header>
+
+        <div class="section-tabs">
+            <button class="tab-btn active" data-section="hydrides">Hydrides</button>
+            <button class="tab-btn" data-section="oxides">Oxides</button>
+            <button class="tab-btn" data-section="trends">Group Trends</button>
+        </div>
+
+        
+        <div class="section" id="trends">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Comparative Analysis</h2>
+                    <p class="section-subtitle">Deep dive into group trends and properties</p>
+                </div>
+            </div>
+
+            <div class="trend-selector-group">
+                <select class="trend-select" id="trendCategory">
+                    <option value="hydrides" selected>Hydrides Analysis</option>
+                    <option value="elements">Group Elements (Properties)</option>
+                </select>
+
+                <select class="trend-select" id="trendGroup">
+                    
+                </select>
+            </div>
+
+            <div class="comparison-container">
+                <div id="comparisonTableContainer">
+                    
+                </div>
+                <div id="trendCardsContainer">
+                    
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section active" id="hydrides">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Hydrides</h2>
+                    <p class="section-subtitle">Classification based on bonding type</p>
+                </div>
+                <div class="filter-chips">
+                    <span class="filter-chip active" data-filter="all">All</span>
+                    <span class="filter-chip" data-filter="ionic">Ionic</span>
+                    <span class="filter-chip" data-filter="covalent">Covalent</span>
+                    <span class="filter-chip" data-filter="metallic">Metallic</span>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="hydridesGrid">
+                
+                
+                <div class="compound-card" data-type="ionic">
+                    <div class="card-header">
+                        <span class="formula">NaH</span>
+                        <span class="type-badge type-ionic">Ionic</span>
+                    </div>
+                    <div class="compound-name">Sodium Hydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Salt-like, crystalline
+                        </div>
+                        <div class="property-row"><span class="property-label">M.P.:</span> 800°C (decomposes)</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> NaH + H₂O → NaOH + H₂↑
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="ionic">
+                    <div class="card-header">
+                        <span class="formula">CaH<sub>2</sub></span>
+                        <span class="type-badge type-ionic">Ionic</span>
+                    </div>
+                    <div class="compound-name">Calcium Hydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Salt-like</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Drying agent, H₂ source</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> CaH₂ + 2H₂O → Ca(OH)₂ +
+                            2H₂↑</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">H<sub>2</sub>O</span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Water</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Bond:</span> Polar covalent, H-bonding
+                        </div>
+                        <div class="property-row"><span class="property-label">Angle:</span> 104.5°</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Amphoteric</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">NH<sub>3</sub></span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Ammonia</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Shape:</span> Trigonal pyramidal</div>
+                        <div class="property-row"><span class="property-label">Angle:</span> 107°</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Basic (lone pair donor)
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="metallic">
+                    <div class="card-header">
+                        <span class="formula">PdH<sub>0.6</sub></span>
+                        <span class="type-badge type-metallic">Metallic</span>
+                    </div>
+                    <div class="compound-name">Palladium Hydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Type:</span> Non-stoichiometric</div>
+                        <div class="property-row"><span class="property-label">Use:</span> H₂ storage, purification
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">H<sub>2</sub>S</span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Hydrogen Sulfide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Angle:</span> 92.1°</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Weak diprotic acid</div>
+                        <div class="property-row"><span class="property-label">Test:</span> Turns lead acetate paper black</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">PH<sub>3</sub></span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Phosphine</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Shape:</span> Trigonal pyramidal</div>
+                        <div class="property-row"><span class="property-label">Angle:</span> 93.6° (Drago's Rule)</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Weak base, poisonous</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">HF</span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Hydrogen Fluoride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">B.P.:</span> 19.5°C (H-bonding)</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Weak acid (Ka = 7×10⁻⁴)</div>
+                        <div class="property-row"><span class="property-label">Special:</span> Attacks glass (SiO₂)</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">HCl</span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Hydrogen Chloride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Prep:</span> NaCl + H₂SO₄ → NaHSO₄ + HCl↑</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Strong acid</div>
+                        <div class="property-row"><span class="property-label">Test:</span> White fumes with NH₃</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">B<sub>2</sub>H<sub>6</sub></span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Diborane</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Bonding:</span> 3c-2e banana bonds</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Electron deficient</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> B₂H₆ + 6H₂O → 2H₃BO₃ + 6H₂</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="covalent">
+                    <div class="card-header">
+                        <span class="formula">SiH<sub>4</sub></span>
+                        <span class="type-badge type-covalent">Covalent</span>
+                    </div>
+                    <div class="compound-name">Silane</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Prep:</span> Mg₂Si + 4HCl → SiH₄ + 2MgCl₂</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Spontaneously flammable</div>
+                        <div class="property-row"><span class="property-label">Note:</span> Less stable than CH₄</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="ionic">
+                    <div class="card-header">
+                        <span class="formula">LiH</span>
+                        <span class="type-badge type-ionic">Ionic</span>
+                    </div>
+                    <div class="compound-name">Lithium Hydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Most stable alkali hydride</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Reducing agent, H₂ source</div>
+                        <div class="property-row"><span class="property-label">Structure:</span> NaCl type lattice</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="ionic">
+                    <div class="card-header">
+                        <span class="formula">LiAlH<sub>4</sub></span>
+                        <span class="type-badge type-ionic">Ionic</span>
+                    </div>
+                    <div class="compound-name">Lithium Aluminium Hydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Complex hydride</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Powerful reducing agent</div>
+                        <div class="property-row"><span class="property-label">Note:</span> Reduces RCOOH to RCH₂OH</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="ionic">
+                    <div class="card-header">
+                        <span class="formula">NaBH<sub>4</sub></span>
+                        <span class="type-badge type-ionic">Ionic</span>
+                    </div>
+                    <div class="compound-name">Sodium Borohydride</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Complex hydride</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Selective reducing agent</div>
+                        <div class="property-row"><span class="property-label">Note:</span> Reduces C=O, not C=C</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" id="oxides">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Oxides</h2>
+                    <p class="section-subtitle">Classification based on acid-base nature</p>
+                </div>
+                <div class="filter-chips">
+                    <span class="filter-chip active" data-filter="all">All</span>
+                    <span class="filter-chip" data-filter="basic">Basic</span>
+                    <span class="filter-chip" data-filter="acidic">Acidic</span>
+                    <span class="filter-chip" data-filter="amphoteric">Amphoteric</span>
+                    <span class="filter-chip" data-filter="neutral">Neutral</span>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="oxidesGrid">
+                
+                <div class="compound-card" data-type="basic">
+                    <div class="card-header">
+                        <span class="formula">MgO</span>
+                        <span class="type-badge type-basic">Basic</span>
+                    </div>
+                    <div class="compound-name">Magnesium Oxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Use:</span> Refractory, antacid</div>
+                        <div class="property-row"><span class="property-label">M.P.:</span> 2852°C</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="acidic">
+                    <div class="card-header">
+                        <span class="formula">SO<sub>2</sub></span>
+                        <span class="type-badge type-acidic">Acidic</span>
+                    </div>
+                    <div class="compound-name">Sulfur Dioxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Acidic anhydride of H₂SO₃
+                        </div>
+                        <div class="property-row"><span class="property-label">Use:</span> Bleaching agent</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="amphoteric">
+                    <div class="card-header">
+                        <span class="formula">Al<sub>2</sub>O<sub>3</sub></span>
+                        <span class="type-badge type-amphoteric">Amphoteric</span>
+                    </div>
+                    <div class="compound-name">Aluminium Oxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Reaction:</span> Reacts with both acids
+                            and bases</div>
+                        <div class="property-row"><span class="property-label">Structure:</span> Corundum (ionic with
+                            cov character)</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="basic">
+                    <div class="card-header">
+                        <span class="formula">Na<sub>2</sub>O</span>
+                        <span class="type-badge type-basic">Basic</span>
+                    </div>
+                    <div class="compound-name">Sodium Oxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Strongly basic</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> Na₂O + H₂O → 2NaOH</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="basic">
+                    <div class="card-header">
+                        <span class="formula">CaO</span>
+                        <span class="type-badge type-basic">Basic</span>
+                    </div>
+                    <div class="compound-name">Calcium Oxide (Quick Lime)</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Prep:</span> CaCO₃ → CaO + CO₂ (at 1000°C)</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Drying agent, cement</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="acidic">
+                    <div class="card-header">
+                        <span class="formula">CO<sub>2</sub></span>
+                        <span class="type-badge type-acidic">Acidic</span>
+                    </div>
+                    <div class="compound-name">Carbon Dioxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Structure:</span> Linear (O=C=O)</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Acidic anhydride of H₂CO₃</div>
+                        <div class="property-row"><span class="property-label">Test:</span> Turns lime water milky</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="acidic">
+                    <div class="card-header">
+                        <span class="formula">SO<sub>3</sub></span>
+                        <span class="type-badge type-acidic">Acidic</span>
+                    </div>
+                    <div class="compound-name">Sulfur Trioxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Anhydride of H₂SO₄</div>
+                        <div class="property-row"><span class="property-label">Structure:</span> Trigonal planar (sp²)</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> SO₃ + H₂O → H₂SO₄</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="acidic">
+                    <div class="card-header">
+                        <span class="formula">P<sub>4</sub>O<sub>10</sub></span>
+                        <span class="type-badge type-acidic">Acidic</span>
+                    </div>
+                    <div class="compound-name">Phosphorus Pentoxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Powerful dehydrating agent</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> P₄O₁₀ + 6H₂O → 4H₃PO₄</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Desiccant</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="acidic">
+                    <div class="card-header">
+                        <span class="formula">N<sub>2</sub>O<sub>5</sub></span>
+                        <span class="type-badge type-acidic">Acidic</span>
+                    </div>
+                    <div class="compound-name">Dinitrogen Pentoxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Nature:</span> Anhydride of HNO₃</div>
+                        <div class="property-row"><span class="property-label">State:</span> Unstable white solid</div>
+                        <div class="property-row"><span class="property-label">Reaction:</span> N₂O₅ + H₂O → 2HNO₃</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="amphoteric">
+                    <div class="card-header">
+                        <span class="formula">ZnO</span>
+                        <span class="type-badge type-amphoteric">Amphoteric</span>
+                    </div>
+                    <div class="compound-name">Zinc Oxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">With Acid:</span> ZnO + 2HCl → ZnCl₂ + H₂O</div>
+                        <div class="property-row"><span class="property-label">With Base:</span> ZnO + 2NaOH → Na₂ZnO₂ + H₂O</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="amphoteric">
+                    <div class="card-header">
+                        <span class="formula">PbO</span>
+                        <span class="type-badge type-amphoteric">Amphoteric</span>
+                    </div>
+                    <div class="compound-name">Lead(II) Oxide (Litharge)</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Color:</span> Yellow (α) / Red (β)</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Amphoteric</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Glass, paints</div>
+                    </div>
+                </div>
+
+                
+                <div class="compound-card" data-type="neutral" style="border-left: 3px solid #888;">
+                    <div class="card-header">
+                        <span class="formula">CO</span>
+                        <span class="type-badge" style="background: rgba(136,136,136,0.2); color: #aaa;">Neutral</span>
+                    </div>
+                    <div class="compound-name">Carbon Monoxide</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Structure:</span> :C≡O: (triple bond)</div>
+                        <div class="property-row"><span class="property-label">Nature:</span> Neutral, poisonous</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Reducing agent in metallurgy</div>
+                    </div>
+                </div>
+
+                <div class="compound-card" data-type="neutral" style="border-left: 3px solid #888;">
+                    <div class="card-header">
+                        <span class="formula">N<sub>2</sub>O</span>
+                        <span class="type-badge" style="background: rgba(136,136,136,0.2); color: #aaa;">Neutral</span>
+                    </div>
+                    <div class="compound-name">Nitrous Oxide (Laughing Gas)</div>
+                    <div class="properties">
+                        <div class="property-row"><span class="property-label">Structure:</span> N≡N⁺—O⁻ (linear)</div>
+                        <div class="property-row"><span class="property-label">Prep:</span> NH₄NO₃ → N₂O + 2H₂O</div>
+                        <div class="property-row"><span class="property-label">Use:</span> Anesthetic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+
+    
+    <script>
+        const compoundsHasGsap = typeof window.gsap !== 'undefined'
+            && typeof window.gsap.timeline === 'function'
+            && typeof window.gsap.fromTo === 'function';
+
+        function restoreCompoundsUiVisibility() {
+            document.querySelectorAll('header, .page-nav, .page-nav .nav-link, .section-tabs .tab-btn, .filter-chip, button').forEach(el => {
+                if (!(el instanceof HTMLElement)) {
+                    return;
+                }
+                el.style.opacity = '1';
+                el.style.visibility = 'visible';
+            });
+        }
+
+        restoreCompoundsUiVisibility();
+        window.addEventListener('pageshow', restoreCompoundsUiVisibility);
+
+        function animateCompoundsSection(sectionId) {
+            if (!compoundsHasGsap) {
+                restoreCompoundsUiVisibility();
+                return;
+            }
+
+            const section = document.getElementById(sectionId);
+            if (!section) {
+                return;
+            }
+
+            try {
+                const gsap = window.gsap;
+                const cards = section.querySelectorAll('.compound-card, .trend-card, .summary-table');
+                gsap.fromTo(section, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out', clearProps: 'opacity,transform' });
+
+                if (cards.length > 0) {
+                    gsap.fromTo(cards, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.02, ease: 'power2.out', clearProps: 'opacity,transform' });
+                }
+            } catch (error) {
+                console.warn('GSAP section animation failed; restoring UI visibility.', error);
+                restoreCompoundsUiVisibility();
+            }
+        }
+
+        if (compoundsHasGsap) {
+            try {
+                const introTimeline = window.gsap.timeline({
+                    defaults: { ease: 'power3.out' },
+                    onComplete: restoreCompoundsUiVisibility
+                });
+                introTimeline
+                    .fromTo('header', { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.55, clearProps: 'opacity,transform' })
+                    .fromTo('.page-nav .nav-link', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.34, stagger: 0.06, clearProps: 'opacity,transform' }, '-=0.28')
+                    .fromTo('.section-tabs .tab-btn', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04, clearProps: 'opacity,transform' }, '-=0.2');
+            } catch (error) {
+                console.warn('GSAP intro animation failed; restoring UI visibility.', error);
+                restoreCompoundsUiVisibility();
+            }
+        } else {
+            restoreCompoundsUiVisibility();
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const sectionId = btn.dataset.section;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                animateCompoundsSection(sectionId);
+            });
+        });
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const parent = chip.closest('.section-header');
+                parent.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+
+                const filter = chip.dataset.filter;
+                const grid = parent.nextElementSibling;
+
+                grid.querySelectorAll('.compound-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.type === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (compoundsHasGsap) {
+                    const visibleCards = Array.from(grid.querySelectorAll('.compound-card')).filter(card => card.style.display !== 'none');
+                    if (visibleCards.length > 0) {
+                        try {
+                            window.gsap.fromTo(visibleCards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, stagger: 0.02, ease: 'power2.out', clearProps: 'opacity,transform' });
+                        } catch (error) {
+                            console.warn('GSAP filter animation failed; restoring UI visibility.', error);
+                            restoreCompoundsUiVisibility();
+                        }
+                    }
+                }
+            });
+        });
+
+        const trendData = {
+            hydrides: {
+                properties: ['Formula', 'Bond Angle', 'Boiling Point', 'Notes'],
+                1: {
+                    rows: [
+                        { formula: 'LiH', angle: '-', bp: '688°C (decomp.)', notes: 'Ionic hydride' },
+                        { formula: 'NaH', angle: '-', bp: '800°C (decomp.)', notes: 'Strong base' },
+                        { formula: 'KH', angle: '-', bp: '425°C (decomp.)', notes: 'Highly reactive' },
+                        { formula: 'RbH', angle: '-', bp: '390°C (decomp.)', notes: 'Very reactive' },
+                        { formula: 'CsH', angle: '-', bp: '350°C (decomp.)', notes: 'Most reactive in group' }
+                    ],
+                    trends: [
+                        { label: 'Thermal Stability', order: 'LiH > NaH > KH > RbH > CsH', note: 'Decreases down the group' },
+                        { label: 'Reducing Power', order: 'CsH > RbH > KH > NaH > LiH', note: 'Hydride ion release becomes easier down group' },
+                        { label: 'Hydrolysis Rate', order: 'CsH > RbH > KH > NaH > LiH', note: 'Reaction with water becomes more vigorous down group' }
+                    ]
+                },
+                2: {
+                    rows: [
+                        { formula: 'BeH₂', angle: 'Linear (polymeric)', bp: 'Decomposes', notes: 'Predominantly covalent' },
+                        { formula: 'MgH₂', angle: '-', bp: '287°C (decomp.)', notes: 'Mixed ionic-covalent' },
+                        { formula: 'CaH₂', angle: '-', bp: '816°C (decomp.)', notes: 'Ionic, drying agent' },
+                        { formula: 'SrH₂', angle: '-', bp: 'Decomposes', notes: 'Ionic hydride' },
+                        { formula: 'BaH₂', angle: '-', bp: 'Decomposes', notes: 'Most ionic in group' }
+                    ],
+                    trends: [
+                        { label: 'Ionic Character', order: 'BaH₂ > SrH₂ > CaH₂ > MgH₂ > BeH₂', note: 'Increases down the group' },
+                        { label: 'Covalent Character', order: 'BeH₂ > MgH₂ > CaH₂ > SrH₂ > BaH₂', note: 'Highest for Be due to strong polarization' },
+                        { label: 'Reducing Character', order: 'BaH₂ > SrH₂ > CaH₂ > MgH₂ > BeH₂', note: 'Hydride transfer tendency rises down group' }
+                    ]
+                },
+                15: {
+                    rows: [
+                        { formula: 'NH₃', angle: '107.8°', bp: '-33.3°C', notes: 'H-Bonding' },
+                        { formula: 'PH₃', angle: '93.6°', bp: '-87.7°C', notes: "Drago's Rule" },
+                        { formula: 'AsH₃', angle: '91.8°', bp: '-62.5°C', notes: 'Poisonous' },
+                        { formula: 'SbH₃', angle: '91.3°', bp: '-17.0°C', notes: '-' },
+                        { formula: 'BiH₃', angle: '90.0°', bp: '16.9°C', notes: 'Unstable' }
+                    ],
+                    trends: [
+                        { label: 'Thermal Stability', order: 'NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃', note: 'Decreases due to E-H bond weakening' },
+                        { label: 'Reducing Character', order: 'BiH₃ > SbH₃ > AsH₃ > PH₃ > NH₃', note: 'Increases as stability decreases' },
+                        { label: 'Basic Strength', order: 'NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃', note: 'Lewis basicity decreases (Size ↑, Electron density ↓)' },
+                        { label: 'Boiling Point', order: 'BiH₃ > SbH₃ > NH₃ > AsH₃ > PH₃', note: 'NH₃ is anomalously high due to H-Bonding' },
+                        { label: 'Bond Angle', order: 'NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃', note: 'Decreases as electronegativity of central atom decreases' }
+                    ]
+                },
+                16: {
+                    rows: [
+                        { formula: 'H₂O', angle: '104.5°', bp: '100°C', notes: 'Strong H-Bond' },
+                        { formula: 'H₂S', angle: '92.1°', bp: '-60.0°C', notes: 'Weak Acid' },
+                        { formula: 'H₂Se', angle: '91.0°', bp: '-41.3°C', notes: 'Poisonous' },
+                        { formula: 'H₂Te', angle: '90.0°', bp: '-2.2°C', notes: 'Unstable' }
+                    ],
+                    trends: [
+                        { label: 'Thermal Stability', order: 'H₂O > H₂S > H₂Se > H₂Te', note: 'Decreases as bond length increases' },
+                        { label: 'Acidic Character', order: 'H₂Te > H₂Se > H₂S > H₂O', note: 'Increases as bond dissociation energy decreases' },
+                        { label: 'Reducing Character', order: 'H₂Te > H₂Se > H₂S > H₂O', note: 'All except H₂O are reducing agents' },
+                        { label: 'Boiling Point', order: 'H₂O > H₂Te > H₂Se > H₂S', note: 'H₂O high due to H-bond; others increase with mass' }
+                    ]
+                },
+                17: {
+                    rows: [
+                        { formula: 'HF', angle: '-', bp: '19.5°C', notes: 'Liquid (H-bond)' },
+                        { formula: 'HCl', angle: '-', bp: '-85.0°C', notes: 'Strong Acid' },
+                        { formula: 'HBr', angle: '-', bp: '-66.0°C', notes: '-' },
+                        { formula: 'HI', angle: '-', bp: '-35.1°C', notes: 'Strongest Reducer' }
+                    ],
+                    trends: [
+                        { label: 'Acidic Strength', order: 'HI > HBr > HCl > HF', note: 'Bond strength decreases (HF is weak acid)' },
+                        { label: 'Thermal Stability', order: 'HF > HCl > HBr > HI', note: 'Bond energy decreases down group' },
+                        { label: 'Reducing Power', order: 'HI > HBr > HCl > HF', note: 'I⁻ is strongest reducer' },
+                        { label: 'Boiling Point', order: 'HF > HI > HBr > HCl', note: 'HF high due to H-bonding' }
+                    ]
+                },
+                14: {
+                    rows: [
+                        { formula: 'CH₄', angle: '109.5°', bp: '-161.5°C', notes: 'Tetrahedral' },
+                        { formula: 'SiH₄', angle: '109.5°', bp: '-112°C', notes: 'Flammable' },
+                        { formula: 'GeH₄', angle: '109.5°', bp: '-88°C', notes: 'Unstable' },
+                        { formula: 'SnH₄', angle: '109.5°', bp: '-52°C', notes: 'Very Unstable' },
+                        { formula: 'PbH₄', angle: '109.5°', bp: '-13°C', notes: 'Decomposes' }
+                    ],
+                    trends: [
+                        { label: 'Thermal Stability', order: 'CH₄ > SiH₄ > GeH₄ > SnH₄ > PbH₄', note: 'Decreases due to E-H bond weakening' },
+                        { label: 'Reducing Character', order: 'PbH₄ > SnH₄ > GeH₄ > SiH₄ > CH₄', note: 'Increases as stability decreases' },
+                        { label: 'Boiling Point', order: 'PbH₄ > SnH₄ > GeH₄ > SiH₄ > CH₄', note: 'Increases with molecular mass (no H-bond)' },
+                        { label: 'Catenation', order: 'C >> Si > Ge > Sn', note: 'Pb shows no catenation' }
+                    ]
+                },
+                13: {
+                    rows: [
+                        { formula: 'B₂H₆', angle: '97° (H-B-H)', bp: '-92.5°C', notes: '3c-2e bonds' },
+                        { formula: 'AlH₃', angle: '-', bp: 'Decomposes', notes: 'Polymeric' },
+                        { formula: 'GaH₃', angle: '-', bp: 'Unstable', notes: 'Only known in gas' },
+                        { formula: 'InH₃', angle: '-', bp: '-', notes: 'Very unstable' }
+                    ],
+                    trends: [
+                        { label: 'Stability', order: 'B₂H₆ > AlH₃ > GaH₃ > InH₃', note: 'Rapidly decreases down group' },
+                        { label: 'Special', order: 'Only B forms stable hydrides', note: 'Higher boranes: B₄H₁₀, B₅H₉, B₆H₁₀' },
+                        { label: 'Lewis Acidity', order: 'BH₃ > AlH₃ > GaH₃', note: 'Electron deficient compounds' }
+                    ]
+                },
+                18: {
+                    rows: [
+                        { formula: 'No stable hydrides', angle: '-', bp: '-', notes: 'Noble gases do not form stable hydrides under normal conditions' }
+                    ],
+                    trends: [
+                        { label: 'Hydride Formation', order: 'He ≈ Ne ≈ Ar ≈ Kr ≈ Xe ≈ Rn', note: 'Effectively absent at standard conditions' }
+                    ]
+                }
+            },
+            elements: {
+                properties: ['Symbol', 'At. Radius (pm)', 'Ion. Energy', 'Electronegativity', 'Melting Point']
+            }
+        };
+
+        const groupSelect = document.getElementById('trendGroup');
+        const categorySelect = document.getElementById('trendCategory');
+        const tableContainer = document.getElementById('comparisonTableContainer');
+        const cardsContainer = document.getElementById('trendCardsContainer');
+
+        [1, 2, 13, 14, 15, 16, 17, 18].forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g;
+            const groupName = {
+                1: 'Group 1 (Alkali Metals)',
+                2: 'Group 2 (Alkaline Earth)',
+                13: 'Group 13 (Boron Family)',
+                14: 'Group 14 (Carbon Family)',
+                15: 'Group 15 (Nitrogen Family)',
+                16: 'Group 16 (Oxygen Family)',
+                17: 'Group 17 (Halogens)',
+                18: 'Group 18 (Noble Gases)'
+            };
+            opt.textContent = groupName[g] || `Group ${g}`;
+            groupSelect.appendChild(opt);
+        });
+
+        groupSelect.value = 15;
+
+        function renderComparison() {
+            const group = parseInt(groupSelect.value);
+            const category = categorySelect.value;
+
+            let html = '<table class="summary-table"><thead><tr>';
+            let headers = [];
+            let rows = [];
+
+            if (category === 'hydrides') {
+                if (!trendData.hydrides[group]) {
+                    tableContainer.innerHTML = '<div style="padding:20px; color:#666;">No Hydride data for this group.</div>';
+                    cardsContainer.innerHTML = '';
+                    return;
+                }
+                headers = trendData.hydrides.properties;
+                rows = trendData.hydrides[group].rows.map(d => [
+                    `<span class="formula-cell">${d.formula}</span>`,
+                    d.angle, d.bp, d.notes
+                ]);
+            } else if (category === 'elements') {
+                if (typeof elements === 'undefined') {
+                    tableContainer.innerHTML = '<div style="padding:20px; color:red;">Error: Database not loaded.</div>';
+                    return;
+                }
+                const groupEls = elements.filter(e => e.group === group);
+                headers = trendData.elements.properties;
+                rows = groupEls.map(e => [
+                    `<span class="formula-cell">${e.symbol}</span>`,
+                    e.ar || '-', e.ie || '-', e.en || '-', e.mp || '-'
+                ]);
+            } else {
+                tableContainer.innerHTML = '<div style="padding:20px; color:#666;">Select Hydrides or Elements for Detailed Analysis.</div>';
+                cardsContainer.innerHTML = '';
+                return;
+            }
+
+            headers.forEach(h => html += `<th>${h}</th>`);
+            html += '</tr></thead><tbody>';
+
+            rows.forEach(row => {
+                html += '<tr>';
+                row.forEach(cell => html += `<td>${cell}</td>`);
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+
+            tableContainer.innerHTML = html;
+
+            let cardsHtml = '';
+            if (category === 'hydrides' && trendData.hydrides[group].trends) {
+                trendData.hydrides[group].trends.forEach(t => {
+                    cardsHtml += `
+                    <div class="trend-card">
+                        <div class="trend-header">${t.label}</div>
+                        <div style="font-family:'JetBrains Mono'; font-weight:700; color:var(--text-primary); margin-bottom:10px; font-size:0.95rem;">
+                            ${t.order}
+                        </div>
+                        <div class="trend-explanation" style="font-size:0.8rem; color:var(--text-secondary);">
+                            Note: ${t.note}
+                        </div>
+                    </div>`;
+                });
+            } else if (category === 'elements') {
+                const groupEls = elements.filter(e => e.group === group);
+                const symbols = groupEls.map(e => e.symbol);
+
+                cardsHtml += `
+                <div class="trend-card">
+                    <div class="trend-header">Atomic Radius</div>
+                    <div style="font-family:'JetBrains Mono'; font-weight:700; color:var(--text-primary); margin-bottom:10px;">
+                        ${symbols.join(' < ')}
+                    </div>
+                    <div class="trend-explanation">Increases down the group.</div>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-header">Ionization Energy</div>
+                    <div style="font-family:'JetBrains Mono'; font-weight:700; color:var(--text-primary); margin-bottom:10px;">
+                        ${symbols.join(' > ')}
+                    </div>
+                    <div class="trend-explanation">Decreases down the group.</div>
+                </div>
+                `;
+            }
+            cardsContainer.innerHTML = cardsHtml;
+
+            if (compoundsHasGsap) {
+                try {
+                    window.gsap.fromTo('#comparisonTableContainer .summary-table, #comparisonTableContainer > div', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'opacity,transform' });
+                    window.gsap.fromTo('#trendCardsContainer .trend-card', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04, ease: 'power2.out', clearProps: 'opacity,transform' });
+                } catch (error) {
+                    console.warn('GSAP trend animation failed; restoring UI visibility.', error);
+                    restoreCompoundsUiVisibility();
+                }
+            }
+        }
+
+        groupSelect.addEventListener('change', renderComparison);
+        categorySelect.addEventListener('change', renderComparison);
+
+        setTimeout(renderComparison, 100);
+        setTimeout(() => animateCompoundsSection('hydrides'), 120);
+
+    </script>
+</body>
+
+</html>

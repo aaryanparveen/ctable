@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Transition Colors | JEE Advanced Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        h2 {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+            border-left: 4px solid var(--accent-red);
+            padding-left: 15px;
+        }
+
+        
+        .ion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .ion-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ion-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .ion-symbol {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .ion-details {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        
+        .compound-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .compound-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .compound-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-2px);
+        }
+
+        .compound-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-red);
+        }
+
+        .compound-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reaction-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 2px solid var(--accent-red);
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        ul.props {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.props li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        ul.props strong {
+            color: var(--text-primary);
+        }
+
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            color: var(--accent-red);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 900px) {
+            .compound-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Advanced <span>Transition Colors</span></h1>
+            <div class="subtitle">Comprehensive Analysis Tool for JEE Advanced</div>
+            <div class="page-nav">
+                <a href="table.html" class="nav-link">Periodic Table</a>
+                <a href="compounds.html" class="nav-link">Group Trends &amp; Compounds</a>
+                <a href="colors.html" class="nav-link active">Transition Colors</a>
+            </div>
+        </header>
+
+        
+        <h2>1. Colours of Hydrated Ions (3d Series)</h2>
+        <div class="ion-grid">
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #4488ff, #002266);"></div>
+                <div class="ion-symbol">V⁴⁺</div>
+                <div class="ion-details">3d¹ (Blue)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #44ff88, #004411);"></div>
+                <div class="ion-symbol">V³⁺</div>
+                <div class="ion-details">3d² (Green)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #aa66ff, #330066);"></div>
+                <div class="ion-symbol">V²⁺</div>
+                <div class="ion-details">3d³ (Violet)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #cc88ff, #440066);"></div>
+                <div class="ion-symbol">Cr³⁺</div>
+                <div class="ion-details">3d³ (Violet)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #e0aaff, #5500aa);"></div>
+                <div class="ion-symbol">Mn³⁺</div>
+                <div class="ion-details">3d⁴ (Violet)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #66aaff, #003388);"></div>
+                <div class="ion-symbol">Cr²⁺</div>
+                <div class="ion-details">3d⁴ (Blue)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #ffbbee, #aa4488);"></div>
+                <div class="ion-symbol">Mn²⁺</div>
+                <div class="ion-details">3d⁵ (Pink)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #ffee88, #886600);"></div>
+                <div class="ion-symbol">Fe³⁺</div>
+                <div class="ion-details">3d⁵ (Yellow)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #88ffaa, #226633);"></div>
+                <div class="ion-symbol">Fe²⁺</div>
+                <div class="ion-details">3d⁶ (Green)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #ff99cc, #660033);"></div>
+                <div class="ion-symbol">Co²⁺</div>
+                <div class="ion-details">3d⁷ (Pink)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #66ff88, #004411);"></div>
+                <div class="ion-symbol">Ni²⁺</div>
+                <div class="ion-details">3d⁸ (Green)</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #44aaff, #002288);"></div>
+                <div class="ion-symbol">Cu²⁺</div>
+                <div class="ion-details">3d⁹ (Blue)</div>
+            </div>
+            <div class="ion-card" style="opacity: 0.6;">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #fff, #ddd);"></div>
+                <div class="ion-symbol">Zn²⁺/Sc³⁺</div>
+                <div class="ion-details">d⁰/d¹⁰ (White)</div>
+            </div>
+        </div>
+
+        
+        <h2>2. Important Compounds</h2>
+        <div class="compound-grid">
+            
+            <div class="compound-card">
+                <h3><span
+                        style="width:15px; height:15px; background:orange; border-radius:50%; display:inline-block;"></span>
+                    Potassium Dichromate</h3>
+                <p style="color:#aaa; font-style:italic;">K₂Cr₂O₇ • Orange Crystalline • Strong Oxidant</p>
+
+                <div class="reaction-block">
+                    <strong>Prep:</strong> 4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂<br>
+                    2Na₂CrO₄ + 2H⁺ → Na₂Cr₂O₇ + 2Na⁺ + H₂O
+                </div>
+
+                <ul class="props">
+                    <li><strong>pH Equilibrium:</strong> 2CrO₄²⁻ (Yellow) + 2H⁺ ⇌ Cr₂O₇²⁻ (Orange)</li>
+                    <li><strong>Oxidises I⁻:</strong> Cr₂O₇²⁻ + 14H⁺ + 6I⁻ → 2Cr³⁺ + 3I₂</li>
+                    <li><strong>Oxidises Fe²⁺:</strong> Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 6Fe³⁺ + 2Cr³⁺</li>
+                </ul>
+            </div>
+
+            
+            <div class="compound-card">
+                <h3><span
+                        style="width:15px; height:15px; background:purple; border-radius:50%; display:inline-block;"></span>
+                    Potassium Permanganate</h3>
+                <p style="color:#aaa; font-style:italic;">KMnO₄ • Dark Purple • Intense Colour</p>
+
+                <div class="reaction-block">
+                    <strong>Prep:</strong> 2MnO₂ + 4KOH + O₂ → 2K₂MnO₄ (Green)<br>
+                    3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ (Purple) + MnO₂
+                </div>
+
+                <ul class="props">
+                    <li><strong>Acidic Medium:</strong> MnO₄⁻ → Mn²⁺ (Colourless)</li>
+                    <li><strong>Neutral Medium:</strong> MnO₄⁻ → MnO₂ (Brown PPT)</li>
+                    <li><strong>Heat:</strong> 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂</li>
+                </ul>
+            </div>
+        </div>
+
+        
+        <h2>3. Analytical Colors & Tests</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Complex Name</th>
+                    <th>Formula</th>
+                    <th>Colour</th>
+                    <th>Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ni-DMG Complex</td>
+                    <td>[Ni(DMG)₂]</td>
+                    <td><span class="tag" style="background:#dc143c; color:#fff;">Cherry Red</span></td>
+                    <td>Confirmatory test for Nickel</td>
+                </tr>
+                <tr>
+                    <td>Prussian Blue</td>
+                    <td>Fe₄[Fe(CN)₆]₃</td>
+                    <td><span class="tag" style="background:#003153; color:#fff;">Deep Blue</span></td>
+                    <td>Fe³⁺ + K₄[Fe(CN)₆]</td>
+                </tr>
+                <tr>
+                    <td>Turnbull's Blue</td>
+                    <td>Fe₃[Fe(CN)₆]₂</td>
+                    <td><span class="tag" style="background:#003366; color:#fff;">Deep Blue</span></td>
+                    <td>Fe²⁺ + K₃[Fe(CN)₆]</td>
+                </tr>
+                <tr>
+                    <td>Ferric Thiocyanate</td>
+                    <td>[Fe(SCN)]²⁺</td>
+                    <td><span class="tag" style="background:#800000; color:#fff;">Blood Red</span></td>
+                    <td>Confirmatory test for Fe³⁺</td>
+                </tr>
+                <tr>
+                    <td>Cu-Ammonia Complex</td>
+                    <td>[Cu(NH₃)₄]²⁺</td>
+                    <td><span class="tag" style="background:#00008b; color:#fff;">Deep Blue</span></td>
+                    <td>Copper(II) in excess NH₃</td>
+                </tr>
+                <tr>
+                    <td>Brown Ring Complex</td>
+                    <td>[Fe(H₂O)₅(NO)]²⁺</td>
+                    <td><span class="tag" style="background:#5d4037; color:#fff;">Brown</span></td>
+                    <td>Nitrate Ring Test</td>
+                </tr>
+                <tr>
+                    <td>Nessler's Reagent</td>
+                    <td>K₂[HgI₄]</td>
+                    <td><span class="tag" style="background:#8B4513; color:#fff;">Brown PPT</span></td>
+                    <td>Test for NH₄⁺ ions</td>
+                </tr>
+                <tr>
+                    <td>Chrome Yellow</td>
+                    <td>PbCrO₄</td>
+                    <td><span class="tag" style="background:#FFA500; color:#000;">Yellow</span></td>
+                    <td>Pb²⁺ + CrO₄²⁻</td>
+                </tr>
+                <tr>
+                    <td>Lead Iodide</td>
+                    <td>PbI₂</td>
+                    <td><span class="tag" style="background:#FFD700; color:#000;">Golden Yellow</span></td>
+                    <td>Pb²⁺ test (hot → dissolves)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+        <h2>4. Flame Test Colors</h2>
+        <div class="ion-grid">
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #dc143c, #8b0000);"></div>
+                <div class="ion-symbol">Li⁺</div>
+                <div class="ion-details">Crimson Red</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #ffd700, #ff8c00);"></div>
+                <div class="ion-symbol">Na⁺</div>
+                <div class="ion-details">Golden Yellow</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #9370db, #4b0082);"></div>
+                <div class="ion-symbol">K⁺</div>
+                <div class="ion-details">Lilac/Violet</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #ff4500, #8b0000);"></div>
+                <div class="ion-symbol">Ca²⁺</div>
+                <div class="ion-details">Brick Red</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #dc143c, #800000);"></div>
+                <div class="ion-symbol">Sr²⁺</div>
+                <div class="ion-details">Crimson Red</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #7cfc00, #228b22);"></div>
+                <div class="ion-symbol">Ba²⁺</div>
+                <div class="ion-details">Apple Green</div>
+            </div>
+            <div class="ion-card">
+                <div class="swatch" style="background: radial-gradient(circle at 30% 30%, #00ff7f, #006400);"></div>
+                <div class="ion-symbol">Cu²⁺</div>
+                <div class="ion-details">Green (blue edge)</div>
+            </div>
+        </div>
+
+        
+        <h2>5. Common Precipitate Colors</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Precipitate</th>
+                    <th>Formula</th>
+                    <th>Colour</th>
+                    <th>Reaction</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Silver Chloride</td>
+                    <td>AgCl</td>
+                    <td><span class="tag" style="background:#fff; color:#000; border: 1px solid #ccc;">White (curdy)</span></td>
+                    <td>Ag⁺ + Cl⁻ → AgCl↓</td>
+                </tr>
+                <tr>
+                    <td>Silver Bromide</td>
+                    <td>AgBr</td>
+                    <td><span class="tag" style="background:#fffacd; color:#000;">Pale Yellow</span></td>
+                    <td>Ag⁺ + Br⁻ → AgBr↓</td>
+                </tr>
+                <tr>
+                    <td>Silver Iodide</td>
+                    <td>AgI</td>
+                    <td><span class="tag" style="background:#ffd700; color:#000;">Yellow</span></td>
+                    <td>Ag⁺ + I⁻ → AgI↓</td>
+                </tr>
+                <tr>
+                    <td>Copper(II) Hydroxide</td>
+                    <td>Cu(OH)₂</td>
+                    <td><span class="tag" style="background:#87ceeb; color:#000;">Light Blue</span></td>
+                    <td>Cu²⁺ + 2OH⁻ → Cu(OH)₂↓</td>
+                </tr>
+                <tr>
+                    <td>Iron(II) Hydroxide</td>
+                    <td>Fe(OH)₂</td>
+                    <td><span class="tag" style="background:#228b22; color:#fff;">Green (dirty)</span></td>
+                    <td>Fe²⁺ + 2OH⁻ → Fe(OH)₂↓</td>
+                </tr>
+                <tr>
+                    <td>Iron(III) Hydroxide</td>
+                    <td>Fe(OH)₃</td>
+                    <td><span class="tag" style="background:#8b4513; color:#fff;">Reddish Brown</span></td>
+                    <td>Fe³⁺ + 3OH⁻ → Fe(OH)₃↓</td>
+                </tr>
+                <tr>
+                    <td>Barium Sulfate</td>
+                    <td>BaSO₄</td>
+                    <td><span class="tag" style="background:#fff; color:#000; border: 1px solid #ccc;">White</span></td>
+                    <td>Ba²⁺ + SO₄²⁻ → BaSO₄↓</td>
+                </tr>
+                <tr>
+                    <td>Lead Sulfide</td>
+                    <td>PbS</td>
+                    <td><span class="tag" style="background:#000; color:#fff;">Black</span></td>
+                    <td>Pb²⁺ + S²⁻ → PbS↓</td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+        <h2>6. Oxidation State Transformations</h2>
+        <div class="compound-grid">
+            <div class="compound-card">
+                <h3>Chromium Transformations</h3>
+                <div class="reaction-block">
+                    Cr₂O₇²⁻ (Orange) ⇌ 2CrO₄²⁻ (Yellow)<br>
+                    <small>Add OH⁻ →  Yellow | Add H⁺ → Orange</small>
+                </div>
+                <ul class="props">
+                    <li><strong>Cr⁶⁺ → Cr³⁺:</strong> Orange/Yellow → Green (reduction)</li>
+                    <li><strong>Cr³⁺ → Cr⁶⁺:</strong> Green → Yellow (oxidation with H₂O₂/NaOH)</li>
+                </ul>
+            </div>
+
+            <div class="compound-card">
+                <h3>Manganese Transformations</h3>
+                <div class="reaction-block">
+                    MnO₄⁻ (Purple) → Mn²⁺ (Colorless) [Acidic]<br>
+                    MnO₄⁻ (Purple) → MnO₂ (Brown) [Neutral]
+                </div>
+                <ul class="props">
+                    <li><strong>Mn⁷⁺ (Purple):</strong> KMnO₄</li>
+                    <li><strong>Mn⁶⁺ (Green):</strong> K₂MnO₄</li>
+                    <li><strong>Mn⁴⁺ (Brown):</strong> MnO₂</li>
+                    <li><strong>Mn²⁺ (Pink):</strong> [Mn(H₂O)₆]²⁺</li>
+                </ul>
+            </div>
+
+            <div class="compound-card">
+                <h3>Vanadium Transformations</h3>
+                <div class="reaction-block">
+                    VO₂⁺ (Yellow) → VO²⁺ (Blue) → V³⁺ (Green) → V²⁺ (Violet)
+                </div>
+                <ul class="props">
+                    <li><strong>V⁵⁺:</strong> Yellow (VO₂⁺)</li>
+                    <li><strong>V⁴⁺:</strong> Blue (VO²⁺)</li>
+                    <li><strong>V³⁺:</strong> Green</li>
+                    <li><strong>V²⁺:</strong> Violet</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; color: var(--text-tertiary); font-size: 0.8rem;">
+            Transition Metal Analysis for JEE Advanced
+        </div>
+
+    </div>
+
+    <script>
+        const colorsHasGsap = typeof window.gsap !== 'undefined'
+            && typeof window.gsap.timeline === 'function'
+            && typeof window.gsap.fromTo === 'function';
+
+        function restoreColorsUiVisibility() {
+            document.querySelectorAll('header, .page-nav, .page-nav .nav-link, h2, button, .nav-btn').forEach(el => {
+                if (!(el instanceof HTMLElement)) {
+                    return;
+                }
+                el.style.opacity = '1';
+                el.style.visibility = 'visible';
+            });
+        }
+
+        restoreColorsUiVisibility();
+        window.addEventListener('pageshow', restoreColorsUiVisibility);
+
+        if (colorsHasGsap) {
+            try {
+                const timeline = window.gsap.timeline({
+                    defaults: { ease: 'power3.out' },
+                    onComplete: restoreColorsUiVisibility
+                });
+                timeline
+                    .fromTo('header', { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.55, clearProps: 'opacity,transform' })
+                    .fromTo('.page-nav .nav-link', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.34, stagger: 0.06, clearProps: 'opacity,transform' }, '-=0.28')
+                    .fromTo('h2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.06, clearProps: 'opacity,transform' }, '-=0.2');
+
+                window.gsap.fromTo('.ion-card, .compound-card, table', { opacity: 0, y: 14 }, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.34,
+                    stagger: 0.02,
+                    ease: 'power2.out',
+                    delay: 0.25,
+                    clearProps: 'opacity,transform'
+                });
+            } catch (error) {
+                console.warn('GSAP color page animation failed; restoring UI visibility.', error);
+                restoreColorsUiVisibility();
+            }
+        } else {
+            restoreColorsUiVisibility();
+        }
+    </script>
+
+</body>
+
+</html>
